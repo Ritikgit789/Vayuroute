@@ -28,9 +28,7 @@ VayuBot AI Assistant chat screen showing conversational history context.
 *   [AI Forecasting Model Architecture](#-ai-forecasting-model-architecture)
 *   [System Architecture & Data Flow](#-system-architecture--data-flow)
 *   [Technology Stack](#-technology-stack)
-*   [Project Structure](#-project-structure)
 *   [Getting Started](#-getting-started)
-*   [API Endpoints Reference](#-api-endpoints-reference)
 
 ---
 
@@ -45,7 +43,7 @@ We built **VayuRoute** to solve this. We wanted an engine that values lung healt
 *   📍 **AQI-Aware Pathfinding:** Calculates alternative routes styled by exposure risk (Green for best, Orange for moderate, Red for poor).
 *   📊 **Metro Cities AQI Monitor:** Homepage live monitor for major Indian cities featuring custom-drawn vector state map outlines showing exact city coordinates.
 *   🌿 **Ordinary Kriging Interpolation:** Generates continuous AQI exposure surfaces across routes using localized sensor arrays.
-*   📈 **12-Hour Forecast Timeline:** Interactive Recharts visualizer displaying future PM2.5 trends powered by PyTorch models.
+*   📈 **12-Hour Forecast Timeline:** Interactive Recharts visualizer displaying future PM2.5 trends powered by deep-learning models.
 *   💬 **Conversational AI Assistant:** Translucent, glassmorphic chatbot (VayuBot) with Supabase search context memory.
 
 ---
@@ -89,9 +87,8 @@ This mathematical framework enables VayuRoute to calculate hyperlocal AQI scores
 
 ## 🔮 AI Forecasting Model Architecture
 
-To predict diurnal air quality fluctuations 12 hours into the future, VayuRoute utilizes a hybrid forecasting pipeline:
-1.  **TinyTimeMixer (TTM) Model:** A PyTorch-based, lightweight temporal mixer architecture trained on spatial sequence data. It extracts multi-variate trends across pollutant histories to forecast 12-hour trends.
-2.  **LSTM Neural Network:** A TensorFlow LSTM model utilized as a fast fallback sequence predictor to model local station trends.
+To predict diurnal air quality fluctuations 12 hours into the future, VayuRoute utilizes a deep-learning sequence model:
+*   **LSTM Neural Network:** A TensorFlow LSTM sequence predictor trained on localized hourly spatial sequences to forecast 12-hour trends.
 
 ---
 
@@ -104,7 +101,7 @@ graph TD
     UI -->|REST Queries| FastAPI[FastAPI Backend Engine]
     
     subgraph AI Backend Compute
-        FastAPI --> TTM[PyTorch TinyTimeMixer: 12h Forecast]
+        FastAPI --> LSTM[TensorFlow LSTM: 12h Forecast]
         FastAPI --> Krige[PyKrige Ordinary Kriging Spatial Interpolator]
         FastAPI --> DB[(Supabase Database)]
     end
@@ -124,35 +121,7 @@ graph TD
 ### Remote AI/ML Backend
 *   **Framework:** FastAPI (Python)
 *   **Interpolation:** `PyKrige` (Ordinary Kriging library)
-*   **Deep Learning:** PyTorch (TinyTimeMixer forecasting), TensorFlow (LSTMs)
-
----
-
-## 📂 Project Structure
-
-```bash
-Ecoroute-AI-/
-├── backend/
-│   ├── routes/
-│   │   ├── ai_chat.py             # Gemini conversational chat & RAG
-│   │   └── aqi_route.py           # Kriging math and route processing
-│   └── services/
-│       └── chat_service.py        # Conversational memory handlers
-├── frontend/
-│   ├── public/                    # Static assets (bg-earth.jpg)
-│   ├── src/
-│   │   ├── components/
-│   │   │   ├── MetroCitiesAqi.tsx # Metro Grid with custom state maps
-│   │   │   └── dashboard/
-│   │   │       ├── NavigationMap.tsx  # Maps interface with dynamic polyline weighting
-│   │   │       └── ForecastChart.tsx  # Recharts 12h visualizer
-│   │   ├── pages/
-│   │   │   ├── Dashboard.tsx      # Multi-panel fixed overlay layout
-│   │   │   └── Chat.tsx           # VayuBot conversational AI screen
-│   │   └── styles/
-│   │       └── dashboard.css      # Floating cards & glassmorphic layout rules
-└── main.py                        # FastAPI Server setup & startup env loaders
-```
+*   **Deep Learning:** TensorFlow (LSTM spatial sequences)
 
 ---
 
@@ -199,11 +168,3 @@ Ecoroute-AI-/
     # Run Vite (frontend folder)
     npm run dev
     ```
-
----
-
-## 📡 API Endpoints Reference
-
-*   `POST /api/routes/process` - Receives origin/destination, interpolates route step exposures using Kriging, and scores alternate paths.
-*   `POST /api/chat` - Converses with Gemini AI using user search histories for contextual RAG.
-*   `GET /api/routes/raw` - Fetches waypoint lists between query points.
