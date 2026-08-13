@@ -2,8 +2,7 @@ import React from 'react';
 import { Routes, Route, Navigate } from 'react-router-dom';
 import { motion, Variants } from 'framer-motion'; 
 import Hero from './components/Hero';
-import HowItWorks from './components/HowItWorks';
-import SmartDataSection from './components/SmartDataSection';
+import MetroCitiesAqi from './components/MetroCitiesAqi';
 import Footer from './components/Footer';
 import Dashboard from './pages/Dashboard';
 import Chat from './pages/Chat';
@@ -44,6 +43,12 @@ const staggerContainer: Variants = {
 const Landing: React.FC = () => {
   const handleLogin = async () => {
     try {
+      const { data: { session } } = await supabase.auth.getSession();
+      if (session) {
+        window.location.href = "/dashboard";
+        return;
+      }
+
       const { error } = await supabase.auth.signInWithOAuth({
         provider: 'google',
         options: {
@@ -83,7 +88,7 @@ const Landing: React.FC = () => {
           opacity: [0.15, 0.3, 0.15] 
         }}
         transition={{ duration: 20, repeat: Infinity, ease: "easeInOut" }}
-        className="fixed top-[-10%] left-[-10%] w-[800px] h-[800px] bg-emerald-500/10 rounded-full blur-[120px] pointer-events-none z-0"
+        className="fixed top-[-10%] left-[-10%] w-[800px] h-[800px] bg-amber-500/5 rounded-full blur-[120px] pointer-events-none z-0"
       />
 
       <motion.div 
@@ -95,10 +100,10 @@ const Landing: React.FC = () => {
         <header className="mb-4 flex items-center justify-between gap-4 pt-1 sm:pt-2">
           <div className="flex items-center gap-2">
             <div className="relative flex items-center gap-3 group">
-              <div className="w-[3px] h-10 rounded-full bg-gradient-to-b from-emerald-400 to-green-600" />
+              <div className="w-[3px] h-10 rounded-full bg-gradient-to-b from-accent-green to-accent-blue" />
               🍃
               <div className="leading-tight">
-                <p className="text-sm font-semibold tracking-tight bg-gradient-to-r from-emerald-400 to-green-600 bg-clip-text text-transparent">
+                <p className="text-sm font-semibold tracking-tight bg-gradient-to-r from-accent-green to-accent-blue bg-clip-text text-transparent">
                   Vayuroute
                 </p>
                 <p className="text-[11px] text-muted-text/80 tracking-wide">
@@ -133,9 +138,7 @@ const Landing: React.FC = () => {
         <main className="flex-1">
           {/* Content sections enter with a fade-in but the background moves independently */}
           <motion.div variants={fadeInUp}><Hero /></motion.div>
-          <motion.div variants={fadeInUp}><HowItWorks /></motion.div>
-          <motion.div variants={fadeInUp}><SmartDataSection /></motion.div>
-
+          <motion.div variants={fadeInUp}><MetroCitiesAqi /></motion.div>
         </main>
       </motion.div>
 

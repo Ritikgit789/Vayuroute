@@ -7,14 +7,14 @@ module.exports = {
         'page-bg': '#050816',
         'card-bg': '#050b1f',
         'card-elevated': '#081027',
-        'accent-green': '#00F0FF', // Electric Cyan
-        'accent-green-soft': '#00A3FF', // Deep Blue-Cyan
-        'accent-blue': '#9D5CFF', // Electric Violet
+        'accent-green': '#00A3FF', // Earth Ocean Blue
+        'accent-green-soft': '#00F0FF', // Sky/Atmosphere Cyan
+        'accent-blue': '#FF9E00', // Sunrise Gold
         'muted-blue': '#7E8BB6',
         'muted-text': '#9CA3C7',
       },
       fontFamily: {
-        sans: ['Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+        sans: ['"Plus Jakarta Sans"', 'Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
       },
       boxShadow: {
         'card-soft': '0 24px 60px rgba(5, 10, 30, 0.85)',

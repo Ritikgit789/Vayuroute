@@ -119,7 +119,7 @@ const ForecastChartInteractive: React.FC<ForecastChartInteractiveProps> = ({ isD
                 dataKey="time"
                 tickLine={false}
                 axisLine={false}
-                interval={0}
+                interval={1}
                 tick={(props) => {
                   const { x, y, payload } = props;
                   return (
@@ -127,7 +127,7 @@ const ForecastChartInteractive: React.FC<ForecastChartInteractiveProps> = ({ isD
                       x={x}
                       y={y + 10}
                       textAnchor="end"
-                      fontSize={13}
+                      fontSize={10}
                       fill={isDarkMode ? '#fff' : '#222'}
                       transform={`rotate(-29,${x},${y + 2})`}
                     >

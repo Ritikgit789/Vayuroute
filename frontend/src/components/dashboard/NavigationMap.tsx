@@ -36,7 +36,7 @@ interface NavigationMapProps {
 
 const mapContainerStyle = {
   width: '100%',
-  height: '400px',
+  height: '100%',
 };
 
 const NavigationMap: React.FC<NavigationMapProps> = ({
@@ -275,7 +275,7 @@ const NavigationMap: React.FC<NavigationMapProps> = ({
   }
 
   return (
-    <div style={{ position: 'relative' }}>
+    <div className="map-shell">
       <GoogleMap
         // FIX: Removed the key based on destination. 
         // This stops the map from "re-mounting" and resetting states on every search.

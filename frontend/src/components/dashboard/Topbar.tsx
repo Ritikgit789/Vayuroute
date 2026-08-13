@@ -155,56 +155,7 @@ const Topbar: React.FC<TopbarProps> = ({
         </div>
       </div>
 
-      <div className="dashboard-topbar-search" style={{ position: "relative" }}>
-        <input
-          type="text"
-          placeholder="Search for a cleaner destination"
-          className="dashboard-search-input"
-          value={searchQuery}
-          onChange={(e) => setSearchQuery(e.target.value)}
-          onKeyDown={handleKeyDown}
-        />
-
-        {suggestions.length > 0 && (
-          <div
-            ref={scrollContainerRef} // Attached ref for the container
-            style={{
-              position: "absolute",
-              top: "100%",
-              left: 0,
-              right: 0,
-              background: isDarkMode ? "#1a4d2e" : "white",
-              borderRadius: "8px",
-              boxShadow: "0 8px 20px rgba(0,0,0,0.15)",
-              zIndex: 1000,
-              maxHeight: "250px",
-              overflowY: "auto",
-            }}
-          >
-            {suggestions.map((place, index) => (
-              <div
-                key={place.place_id}
-                ref={(el) => (itemRefs.current[index] = el)} // Added individual item refs
-                onClick={() => handleSelect(place)}
-                style={{
-                  padding: "10px 14px",
-                  cursor: "pointer",
-                  backgroundColor:
-                    selectedIndex === index
-                      ? (isDarkMode ? "#2d6a4f" : "#f0f0f0")
-                      : (isDarkMode ? "#1a4d2e" : "white"),
-                  color: isDarkMode ? "#e8f5e9" : "#000",
-                  transition: "background-color 0.2s",
-                }}
-                onMouseEnter={() => setSelectedIndex(index)}
-                onMouseLeave={() => setSelectedIndex(-1)}
-              >
-                {place.description}
-              </div>
-            ))}
-          </div>
-        )}
-      </div>
+      {/* Search bar removed - relocated to floating Trip Planner overlay card */}
 
       <div className="dashboard-topbar-right">
         {/* <button type="button" className="icon-pill">🔔</button> */}

@@ -6,6 +6,12 @@ import { supabase } from '../utils/supabaseClient';
 const Hero: React.FC = () => {
   const handleGetStarted = async () => {
     try {
+      const { data: { session } } = await supabase.auth.getSession();
+      if (session) {
+        window.location.href = "/dashboard";
+        return;
+      }
+
       const { error } = await supabase.auth.signInWithOAuth({
         provider: 'google',
         options: {
