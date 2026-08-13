@@ -54,6 +54,7 @@ python_research/models/error_distribution.png
 python_research/models/scaler_y.pkl
 python_research/models/best_aqi_model.keras
 kriging_validation.png
+backend/data/
 
 #frontend
 frontend/node_modules
