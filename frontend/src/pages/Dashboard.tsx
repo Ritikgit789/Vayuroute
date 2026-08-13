@@ -9,6 +9,7 @@ import SensorReadings from '../components/dashboard/SensorReadings';
 // import EcoProCard from '../components/dashboard/EcoProCard';
 import type { ForecastBar, RouteOption, SensorData } from '../components/dashboard/dashboardData';
 import '../styles/dashboard.css';
+import { supabase } from '../utils/supabaseClient';
 
 
 /**
@@ -163,6 +164,31 @@ const Dashboard: React.FC = () => {
           setAllRouteForecasts({});
         }
         setForecastLoading(false); // Stop loading forecast
+
+        // Persist search history to Supabase (Postgres) / LocalStorage
+        try {
+          const { data: { user: currentUser } } = await supabase.auth.getUser();
+          if (currentUser) {
+            await supabase.from('user_searches').insert([
+              {
+                user_id: currentUser.id,
+                search_data: processData,
+              }
+            ]);
+          }
+        } catch (dbErr) {
+          console.warn("Database storage skipped:", dbErr);
+        }
+
+        try {
+          const historyStr = localStorage.getItem('vayuroute_history');
+          const history = historyStr ? JSON.parse(historyStr) : [];
+          history.unshift(processData);
+          if (history.length > 5) history.pop();
+          localStorage.setItem('vayuroute_history', JSON.stringify(history));
+        } catch (localErr) {
+          console.warn("LocalStorage storage failed:", localErr);
+        }
       } else {
         setRouteSensorData([]);
         setAqiMarkers([]);
@@ -368,6 +394,15 @@ const Dashboard: React.FC = () => {
         />
         {/* <EcoProCard isDarkMode={isDarkMode} /> */}
       </main>
+
+      {/* Floating VayuBot Chat Ball */}
+      <div 
+        onClick={() => navigate('/chat')}
+        className="fixed bottom-6 right-6 h-14 w-14 rounded-full bg-gradient-to-r from-accent-green to-accent-blue flex items-center justify-center text-2xl cursor-pointer shadow-[0_0_20px_rgba(0,240,255,0.4)] hover:shadow-[0_0_30px_rgba(0,240,255,0.6)] hover:scale-110 transition-all duration-300 z-50 animate-bounce"
+        style={{ animationDuration: '3s' }}
+      >
+        💬
+      </div>
     </div>
   );
 };

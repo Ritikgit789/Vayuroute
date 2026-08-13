@@ -1,7 +1,24 @@
 import React from 'react';
 import AqiCard from './AqiCard';
 
+import { supabase } from '../utils/supabaseClient';
+
 const Hero: React.FC = () => {
+  const handleGetStarted = async () => {
+    try {
+      const { error } = await supabase.auth.signInWithOAuth({
+        provider: 'google',
+        options: {
+          redirectTo: `${window.location.origin}/dashboard`,
+        },
+      });
+      if (error) throw error;
+    } catch (e) {
+      console.warn("Supabase Auth keys not configured. Bypassing login directly to dashboard:", e);
+      window.location.href = "/dashboard";
+    }
+  };
+
   return (
     <section className="relative mx-auto flex max-w-6xl flex-col gap-12 pt-10 pb-16 lg:flex-row lg:items-center lg:pt-16">
       <div className="relative z-10 w-full space-y-7 lg:max-w-xl">
@@ -24,13 +41,13 @@ const Hero: React.FC = () => {
         </div>
 
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
-          <a
-            href="/dashboard"
+          <button
+            onClick={handleGetStarted}
             className="primary-cta w-full sm:w-auto"
             aria-label="Get started"
           >
             Get Started
-          </a>
+          </button>
         </div>
 
         <div className="flex flex-wrap items-center gap-3 text-[11px] text-muted-text">

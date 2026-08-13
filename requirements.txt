@@ -15,5 +15,6 @@ torch
 transformers
 scikit-learn
 matplotlib
-seaborn
+supabase
+google-generativeai
 # "granite-tsfm[notebooks] @ git+https://github.com/ibm-granite/granite-tsfm.git@v0.2.22"

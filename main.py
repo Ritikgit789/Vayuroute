@@ -1,6 +1,10 @@
+from dotenv import load_dotenv
+load_dotenv()
+
 from time import time
 from fastapi import FastAPI
 from backend.routes.aqi_route import router
+from backend.routes.ai_chat import router as chat_router
 from fastapi.middleware.cors import CORSMiddleware
 
 app = FastAPI(title="Stealth AQI API", description="API for AQI route analysis and forecasting", version="1.0.0")
@@ -28,6 +32,7 @@ async def health_check():
     }
 
 app.include_router(router)
+app.include_router(chat_router)
 
 
 

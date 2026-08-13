@@ -6,6 +6,8 @@ import HowItWorks from './components/HowItWorks';
 import SmartDataSection from './components/SmartDataSection';
 import Footer from './components/Footer';
 import Dashboard from './pages/Dashboard';
+import Chat from './pages/Chat';
+import { supabase } from './utils/supabaseClient';
 
 // --- BACKGROUND ANIMATION VARIANTS ---
 // These explicitly use the Variants type to resolve TypeScript red-line errors
@@ -40,6 +42,21 @@ const staggerContainer: Variants = {
 };
 
 const Landing: React.FC = () => {
+  const handleLogin = async () => {
+    try {
+      const { error } = await supabase.auth.signInWithOAuth({
+        provider: 'google',
+        options: {
+          redirectTo: `${window.location.origin}/dashboard`,
+        },
+      });
+      if (error) throw error;
+    } catch (e) {
+      console.warn("Supabase Auth keys not configured. Bypassing login directly to dashboard:", e);
+      window.location.href = "/dashboard";
+    }
+  };
+
   const scrollToId = (id: string) => {
     const element = document.getElementById(id);
     if (element) {
@@ -104,12 +121,12 @@ const Landing: React.FC = () => {
           </nav>
 
           <div className="flex items-center gap-2">
-            <a
-              href="/dashboard"
+            <button
+              onClick={handleLogin}
               className="secondary-cta hidden px-4 py-2 text-xs sm:inline-flex"
             >
               Log In
-            </a>
+            </button>
           </div>
         </header>
 
@@ -132,6 +149,7 @@ const App: React.FC = () => {
     <Routes>
       <Route path="/" element={<Landing />} />
       <Route path="/dashboard" element={<Dashboard />} />
+      <Route path="/chat" element={<Chat />} />
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
   );
