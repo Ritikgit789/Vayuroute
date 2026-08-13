@@ -4,20 +4,7 @@
 
 VayuRoute is an advanced, spatial-AI-driven navigation platform designed to protect urban commuters. By combining real-time multi-pollutant telemetry, spatial interpolation models, and deep-learning temporal forecasting, VayuRoute guides users along paths optimized for minimum toxic exposure, establishing a new paradigm in smart-city navigation.
 
----
-
-## 🖼️ User Interface & Experience
-
-````carousel
 ![Landing Page - India's Metro Cities AQI Grid](./docs/images/landing-cities.png)
-Landing Page - India's Metro Cities live AQI grid with state map location indexes.
-<!-- slide -->
-![Dashboard overlay layout](./docs/images/dashboard-overlay.png)
-Modern dashboard overlay layout featuring Google Maps background, Trip Planner, and Route Analytics.
-<!-- slide -->
-![AI Assistant Chat Interface](./docs/images/ai-chat.png)
-VayuBot AI Assistant chat screen showing conversational history context.
-````
 
 ---
 
@@ -45,6 +32,8 @@ We built **VayuRoute** to solve this. We wanted an engine that values lung healt
 *   🌿 **Ordinary Kriging Interpolation:** Generates continuous AQI exposure surfaces across routes using localized sensor arrays.
 *   📈 **12-Hour Forecast Timeline:** Interactive Recharts visualizer displaying future PM2.5 trends powered by deep-learning models.
 *   💬 **Conversational AI Assistant:** Translucent, glassmorphic chatbot (VayuBot) with Supabase search context memory.
+
+![Dashboard overlay layout](./docs/images/dashboard-overlay.png)
 
 ---
 
@@ -106,6 +95,24 @@ graph TD
         FastAPI --> DB[(Supabase Database)]
     end
 ```
+
+---
+
+## 💬 VayuBot - Conversational AI Assistant
+
+VayuBot is an integrated glassmorphic AI companion that allows commuters to converse naturally about their routing choices, regional pollutants, and travel histories.
+
+### 1. Dynamic RAG Search Context
+*   The chatbot pulls your recent Supabase routing and air quality history (`user_searches` table) dynamically.
+*   It feeds this data as context, enabling VayuBot to answer relative queries like *"Summarize the air quality and routes for search #3"* with exact names, distances, and exposure ratings.
+
+### 2. High-Availability Multi-LLM Failover Stack
+To prevent downtime during rate limits or api outages, VayuBot features a three-level fallthrough architecture:
+*   **Google Gemini (Primary):** Initiates with `gemini-2.5-flash-lite` for rich context reasoning.
+*   **Groq Llama 3 (Secondary):** Instantly routes requests to a `llama-3.1-8b-instant` endpoint on Groq for ultra-fast, sub-second responses when Gemini limits are hit.
+*   **Local Dynamic Parser (Offline Backup):** If all APIs are offline or DNS fails, a local regex-based state machine parses search history parameters to build summaries, keeping the interface completely responsive.
+
+![AI Assistant Chat Interface](./docs/images/ai-chat.png)
 
 ---
 
