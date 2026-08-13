@@ -175,3 +175,6 @@ To prevent downtime during rate limits or api outages, VayuBot features a three-
     # Run Vite (frontend folder)
     npm run dev
     ```
+
+DEMO VIDEO: https://drive.google.com/file/d/1tolhF9gvLQ7gBQUx5sb3bUpQShsby_Lz/view?usp=sharing
+
